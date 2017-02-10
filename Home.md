@@ -15,8 +15,10 @@
 * Copy SSH Key to client
 * Read Card `dd bs=4096 if=$INPUTFILE of=$DEST`
 * Mount image 
-`APPDIR=$(dirname )`
-`$APPDIR/makeloop.sh -i $IMGFILE`
+```bash
+APPDIR=$(dirname $0)
+$APPDIR/makeloop.sh -i $IMGFILE
+```
 
 * Mounts base image to loopback device
   * [makeloop.sh](https://github.com/edyoucaterself/piBack/blob/master/piBack/makeloop.sh) 
