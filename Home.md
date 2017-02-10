@@ -6,6 +6,7 @@
 * Give sudo rights
 * Create backup directory
 * Create Key 
+
 ## Client Setup
 * Install rdiff-backup 
 * Create backup user, give sudo rights
@@ -14,6 +15,7 @@
 * Create Config
   * Build Directory list
   * Map system files to first partition
+
 ## Backup
 
 * Mounts base image to loopback device
@@ -41,6 +43,8 @@
 ## Restore (File Level) 
 * Mount Image
 * Copy over files
+
+## Retention Policies
 
 ## Things to consider
 * Compression on images
