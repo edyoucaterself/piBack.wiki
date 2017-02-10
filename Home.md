@@ -1,20 +1,22 @@
 # piBack Notes
 
 # Design
+
 ## Server Setup
 * Create Application Directory `mkdir $APPDIR`
 * Create backup user `useradd -md $APPDIR -s /bin/false piback`
-* Give sudo rights `echo "piback  ALL = NOPASSWD: /usr/bin/rdiff-backup"`
+* Give sudo rights `echo "piback  ALL = NOPASSWD: /usr/bin/rdiff-backup" >> /etc/sudoers`
 * Create backup directory `mkdir $BKUPDIR`
-* Create and Copy Key   `ssh-keygen -t rsa`
+* Create and Copy Key   `su - piback; ssh-keygen -t rsa`
 
 ## Client Setup
 * Install rdiff-backup 
 * Create backup user, give sudo rights
 * Copy SSH Key to client
-* Read Card 
+* Read Card `dd bs=4096 if=$INPUTFILE of=$DEST`
+* Mount image
 * Create Config
-  * Build Directory list
+  * Build Directory list from image
   * Map system files to first partition
 
 ## Backup
