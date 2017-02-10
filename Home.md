@@ -4,7 +4,7 @@
 ## Server Setup
 * Create Application Directory `mkdir $APPDIR`
 * Create backup user `useradd -md $APPDIR -s /bin/false piback`
-* Give sudo rights `echo "piback  ALL = NOPASSWD: /usr/bin/rdiff-backup"
+* Give sudo rights `echo "piback  ALL = NOPASSWD: /usr/bin/rdiff-backup"`
 * Create backup directory `mkdir $BKUPDIR`
 * Create and Copy Key   `ssh-keygen -t rsa`
 
