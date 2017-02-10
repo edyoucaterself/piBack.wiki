@@ -1,6 +1,19 @@
 # piBack Notes
 
 # Design
+## Server Setup
+* Create backup user
+* Give sudo rights
+* Create backup directory
+* Create Key 
+## Client Setup
+* Install rdiff-backup 
+* Create backup user, give sudo rights
+* Copy SSH Key to client
+* Read Card 
+* Create Config
+  * Build Directory list
+  * Map system files to first partition
 ## Backup
 
 * Mounts base image to loopback device
@@ -10,6 +23,12 @@
     * Need to handle image file not found
 
 * Copies Files from pi to base image
+  * Loop through list of directories - Stored in config file, based of of original image
+  * Backup Files: `rdiff-backup --create-full-path --include-globbing-filelist $CONFIGDIR/$HOST.filelist root@$HOST::/ $DEST`
+  * Other Options to consider:
+    * --restrict-read-only
+  * Inputs:$HOST, $DEST
+  * Outputs: Exit Status
 * Unmounts and removes loop back device
   * [rmloop.sh](https://github.com/edyoucaterself/piBack/blob/master/piBack/rmloop.sh) 
     * Usage: `sudo /data/piBack/app/rmloop.sh -d loopback_device`
