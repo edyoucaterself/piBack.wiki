@@ -20,6 +20,7 @@ APPDIR=$(dirname $0)
 $APPDIR/makeloop.sh -i $IMGFILE
 ```
 
+## Backup
 * Mounts base image to loopback device
   * [makeloop.sh](https://github.com/edyoucaterself/piBack/blob/master/piBack/makeloop.sh) 
     * Usage: `sudo /data/piBack/app/makeloop.sh -i img_file`
