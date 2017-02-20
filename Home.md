@@ -20,12 +20,14 @@
 * Install rdiff-backup 
 * Create backup user, give sudo rights
 * Copy SSH Key to client
-* Use fdisk to find /boot partition record in config file
+* Find all mounted partitions
 * Config File:
   * Name: $HOST.config
   * Line Format: Disk Partition:Target Folder:Partition Number
     Example `/dev/mmcblk0p1:/boot:p1`
-
+* Create exclude file lists for each partition
+  * Look for nfs mounts on client
+  * root partition should exclude boot by default
 
 ## Backup
 * Load host config values
@@ -39,7 +41,7 @@
 * Copies Files from pi to base image
   * Backup for each partition
     ```bash
-    awk -F':' '{print $1" "$2" "$3}' test.config | while read PART TARGET NUM
+    awk -F':' '{print $1" "$2" "$3}' $CONFIGDIR/$HOST.config | while read PART TARGET NUM
     do
        DEST = $MNTDIR/$IMAGE-$LOOP$NUM
        rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$NUM.filelist root@$HOST::$TARGET $DEST
