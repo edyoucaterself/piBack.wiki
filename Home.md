@@ -29,8 +29,13 @@
   * Inputs: Server Name
   * Outputs: 
     * Config File:
+      * Need to map partitions to loops, appears to follow same order
+        * Mount Image
+        * Loop Through partitions and get UUID
+        * On Server use UUID to look up BLOCKDEV
+        * Partition Number = p + trailing numbers from BLOCKDEV
       * Name: $HOST.config
-      * Line Format: Disk Partition:Target Folder:Partition Number
+      * Line Format: BLOCKDEV:Target Folder:Partition Number
       Example `/dev/mmcblk0p1:/boot:p1`
     * Create exclude file lists for each partition
       * Look for nfs mounts on client
