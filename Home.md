@@ -23,10 +23,7 @@
 * Create backup user, give sudo rights
 * Copy SSH Key to client
 * Read Card `dd bs=4096 if=$INPUTFILE of=$DEST`
-* Mount image 
-```bash
-APPDIR=$(dirname $0)
-$APPDIR/makeloop.sh -i $IMGFILE
+* Use fdisk to find /boot partition record in config file
 ```
 
 ## Backup
@@ -38,11 +35,11 @@ $APPDIR/makeloop.sh -i $IMGFILE
 
 * Copies Files from pi to base image
   * Backup for each partition
-    * /boot 
-      `rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.boot.filelist root@$HOST::/boot $DEST`
+    * /boot \:
+      `rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.boot.filelist root@$HOST::/boot $BOOTDEST`
     * / \:
       Must exclude /boot by default  
-      `rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.root.filelist root@$HOST::/ $DEST`
+      `rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.root.filelist root@$HOST::/ $ROOTDEST`
   * Other Options to consider:
     * --restrict-read-only
   * Inputs:$HOST, $DEST
