@@ -40,7 +40,7 @@ $APPDIR/makeloop.sh -i $IMGFILE
   * Backup for each partition
     * /boot 
       `rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.boot.filelist root@$HOST::/boot $DEST`
-    * /
+    * / \:
       Must exclude /boot by default  
       `rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.root.filelist root@$HOST::/ $DEST`
   * Other Options to consider:
