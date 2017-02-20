@@ -32,11 +32,11 @@
       * Need to map partitions to loops, appears to follow same order
         * Mount Image
         * Loop Through partitions and get UUID
-        * On Server use UUID to look up BLOCKDEV
-        * Partition Number = p + trailing numbers from BLOCKDEV
+        * On Client use UUID to look up BLOCKDEV
+        * On Client find TARGET `mount | grep BLOCKDEV | awk '{print $3}'`
       * Name: $HOST.config
-      * Line Format: BLOCKDEV:Target Folder:Partition Number
-      Example `/dev/mmcblk0p1:/boot:p1`
+      * Line Format: LPART:BLOCKDEV:TARGET:UUID
+      Example `loop0p1:/dev/mmcblk0p1:/boot:0EDC-9EC5`
     * Create exclude file lists for each partition
       * Look for nfs mounts on client
       * root partition should exclude boot by default
@@ -58,7 +58,7 @@
 * Copies Files from pi to base image
   * Backup for each partition
     ```bash
-    awk -F':' '{print $1" "$2" "$3}' $CONFIGDIR/$HOST.config | while read PART TARGET NUM
+    awk -F':' '{print $1" "$2" "$3}' $CONFIGDIR/$HOST.config | while read LPART BLOCKDEV TARGET UUID
     do
        DEST = $MNTDIR/$IMAGE-$LOOP$NUM
        rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$NUM.filelist root@$HOST::$TARGET $DEST
