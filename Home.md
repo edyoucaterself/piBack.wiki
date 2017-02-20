@@ -37,8 +37,12 @@ $APPDIR/makeloop.sh -i $IMGFILE
     * Need to handle image file not found
 
 * Copies Files from pi to base image
-  * Loop through list of directories - Stored in config file, based of of original image
-  * Backup Files: `rdiff-backup --create-full-path --include-globbing-filelist $CONFIGDIR/$HOST.filelist root@$HOST::/ $DEST`
+  * Backup for each partition
+    * /boot 
+      `rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.boot.filelist root@$HOST::/boot $DEST`
+    * /
+      Must exclude /boot by default  
+      `rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.root.filelist root@$HOST::/ $DEST`
   * Other Options to consider:
     * --restrict-read-only
   * Inputs:$HOST, $DEST
