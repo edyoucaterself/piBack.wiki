@@ -10,24 +10,36 @@
 * Create and Copy Key   `su - piback; ssh-keygen -t rsa`
 
 ## Client Setup
-### Server Side
-* Create Image
-```bash
-/data/piBack/piBack/add_img.sh -d /dev/sdx -s <hostname>
-```
 
 ### Client Side
 * Install rdiff-backup 
 * Create backup user, give sudo rights
 * Copy SSH Key to client
-* Find all mounted partitions
-* Config File:
-  * Name: $HOST.config
-  * Line Format: Disk Partition:Target Folder:Partition Number
-    Example `/dev/mmcblk0p1:/boot:p1`
-* Create exclude file lists for each partition
-  * Look for nfs mounts on client
-  * root partition should exclude boot by default
+
+### Server Side
+* Add Image
+  * Inputs: Device, Hostname
+  * Outputs: Image File
+  * Usage: 
+    ```bash
+    /data/piBack/piBack/add_img.sh -d /dev/sdx -s <hostname>
+    ```
+
+* Configure Client
+  * Inputs: Server Name
+  * Outputs: 
+    * Config File:
+      * Name: $HOST.config
+      * Line Format: Disk Partition:Target Folder:Partition Number
+      Example `/dev/mmcblk0p1:/boot:p1`
+    * Create exclude file lists for each partition
+      * Look for nfs mounts on client
+      * root partition should exclude boot by default
+  * Usage: 
+    ```bash
+    /data/piBack/piBack/add_client.sh -s <hostname>
+    ```
+
 
 ## Backup
 * Load host config values
