@@ -10,6 +10,15 @@
 * Create and Copy Key   `su - piback; ssh-keygen -t rsa`
 
 ## Client Setup
+### Server Side
+* Create Image
+```bash
+/data/piBack/piBack/add_img.sh -d /dev/sdx
+```
+* Mount Image
+* Create file list of FAT partition
+
+### Client Side
 * Install rdiff-backup 
 * Create backup user, give sudo rights
 * Copy SSH Key to client
