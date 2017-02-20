@@ -36,10 +36,14 @@
 * Copies Files from pi to base image
   * Backup for each partition
     * /boot \:
+
       `rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.boot.filelist root@$HOST::/boot $BOOTDEST`
+
     * / \:
+
       Must exclude /boot by default  
       `rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.root.filelist root@$HOST::/ $ROOTDEST`
+
   * Other Options to consider:
     * --restrict-read-only
   * Inputs:$HOST, $DEST
