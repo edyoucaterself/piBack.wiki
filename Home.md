@@ -24,25 +24,29 @@
 * Copy SSH Key to client
 * Read Card `dd bs=4096 if=$INPUTFILE of=$DEST`
 * Use fdisk to find /boot partition record in config file
+* Config File:
+  * Name: $HOST.config
+  * Line Format: Disk Partition:Target Folder:Partition Number
+    Example `/dev/mmcblk0p1:/boot:p1`
 
 
 ## Backup
+* Load host config values
+
 * Mounts base image to loopback device
   * [makeloop.sh](https://github.com/edyoucaterself/piBack/blob/master/piBack/makeloop.sh) 
     * Usage: `sudo /data/piBack/app/makeloop.sh -i img_file`
-    * Outputs loopback devices
+    * Outputs loopback device
     * Need to handle image file not found
 
 * Copies Files from pi to base image
   * Backup for each partition
-    * /boot \:
-
-      `rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.boot.filelist root@$HOST::/boot $BOOTDEST`
-
-    * / \:
-
-      Must exclude /boot by default  
-      `rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.root.filelist root@$HOST::/ $ROOTDEST`
+    ```bash
+    awk -F':' '{print $1" "$2" "$3}' test.config | while read PART TARGET NUM
+    do
+       DEST = $IMGDIR/$IMAGE-$LOOP$NUM
+       rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$NUM.filelist root@$HOST::$TARGET $DEST
+    ```
 
   * Other Options to consider:
     * --restrict-read-only
