@@ -13,10 +13,8 @@
 ### Server Side
 * Create Image
 ```bash
-/data/piBack/piBack/add_img.sh -d /dev/sdx
+/data/piBack/piBack/add_img.sh -d /dev/sdx -s <hostname>
 ```
-* Mount Image
-* Create file list of FAT partition
 
 ### Client Side
 * Install rdiff-backup 
