@@ -24,7 +24,7 @@
 * Copy SSH Key to client
 * Read Card `dd bs=4096 if=$INPUTFILE of=$DEST`
 * Use fdisk to find /boot partition record in config file
-```
+
 
 ## Backup
 * Mounts base image to loopback device
