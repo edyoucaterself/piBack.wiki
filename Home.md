@@ -43,7 +43,7 @@
     ```bash
     awk -F':' '{print $1" "$2" "$3}' test.config | while read PART TARGET NUM
     do
-       DEST = $IMGDIR/$IMAGE-$LOOP$NUM
+       DEST = $MNTDIR/$IMAGE-$LOOP$NUM
        rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$NUM.filelist root@$HOST::$TARGET $DEST
     ```
 
