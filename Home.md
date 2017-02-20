@@ -22,7 +22,6 @@
 * Install rdiff-backup 
 * Create backup user, give sudo rights
 * Copy SSH Key to client
-* Read Card `dd bs=4096 if=$INPUTFILE of=$DEST`
 * Use fdisk to find /boot partition record in config file
 * Config File:
   * Name: $HOST.config
