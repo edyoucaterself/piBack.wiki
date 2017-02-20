@@ -58,10 +58,10 @@
 * Copies Files from pi to base image
   * Backup for each partition
     ```bash
-    awk -F':' '{print $1" "$2" "$3}' $CONFIGDIR/$HOST.config | while read LPART BLOCKDEV TARGET UUID
+    awk -F':' '{print $1" "$2" "$3" "$4}' $CONFIGDIR/$HOST.config | while read LPART BLOCKDEV TARGET UUID
     do
-       DEST = $MNTDIR/$IMAGE-$LOOP$NUM
-       rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$NUM.filelist root@$HOST::$TARGET $DEST
+       DEST = $MNTDIR/$IMAGE-$LPART
+       rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$NUM.exclude root@$HOST::$TARGET $DEST
     ```
 
   * Other Options to consider:
