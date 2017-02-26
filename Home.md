@@ -1,6 +1,22 @@
 # piBack Notes
 
 # Design
+## General
+* Use rdiff-backup to backup all partitions found
+* Backup:
+  * Backup files to directory
+  * Compress directory for storage
+* Restore
+  * File Level
+    * Decompress Files
+    * Restore requested files to client
+    * Compress Images
+  * Full Restore 
+    * Decompress Files
+    * Create Loopback based upon client config file parameters
+    * Restore files to device
+    * Write out image file
+    * Write image file to media
 
 ## Server Setup
 * Create Application Directory `mkdir $APPDIR`
@@ -27,19 +43,27 @@
 
 * Configure Client
   * Inputs: Server Name
+  * Process:
+    * Create Config Files(new):
+      * Connect to host
+      * Look for partitions
+      * For each partition get partition name, size, Mount Point
+        * Data needed for loopback design
+      * Create exclude file lists for each partition
+        * Look for nfs mounts on client
+        * root partition should exclude boot by default
+      * Create loopback device and empty partitions 
+        * Must be big enough for FS and rdiff-backup-data
+    * run intial backup to populate 
+
   * Outputs: 
-    * Config File:
-      * Need to map partitions to loops, appears to follow same order
-        * Mount Image
-        * Loop Through partitions and get UUID
-        * On Client use UUID to look up BLOCKDEV
-        * On Client find TARGET `mount | grep BLOCKDEV | awk '{print $3}'`
-      * Name: $HOST.config
-      * Line Format: LPART:BLOCKDEV:TARGET:UUID
-      Example `loop0p1:/dev/mmcblk0p1:/boot:0EDC-9EC5`
-    * Create exclude file lists for each partition
-      * Look for nfs mounts on client
-      * root partition should exclude boot by default
+    * Config Files:
+      * Main Config - $CONFIGDIR/hostname.config
+        * Line Format: LPART:BLOCKDEV:TARGET:UUID
+          Example `loop0p1:/dev/mmcblk0p1:/boot:0EDC-9EC5`
+      * Create exclude file lists for each partition
+    * Image file
+
   * Usage: 
     ```bash
     /data/piBack/piBack/add_client.sh -s <hostname>
