@@ -83,6 +83,7 @@
   * Process:
     * Uncompress $BCKUPDIR/$HOST directory
     * Backup for each partition
+
       ```bash
       awk -F':' '{print $1" "$2" "$3" "$4}' $CONFIGDIR/$HOST.config | while read PARTNAME BLOCKDEV TARGET UUID
       do
