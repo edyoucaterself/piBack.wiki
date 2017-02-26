@@ -49,12 +49,12 @@
       * Get BLOCKDEV
 
         ```bash
-        DEVICE=df / | sed 1d | awk '{print $1}'| sed -E 's/p[0-9]*+$//'
+        DEVICE=ssh $HOST -q "df /boot" | sed 1d | awk '{print $1}'| sed -E 's/p[0-9]*+$//'
         ```
       * Look for partitions
 
         ```bash
-        sfdisk -d $DEVICE > $HOST.$DEVICE.part
+        ssh $HOST -q "sudo sfdisk -d $DEVICE" > $CONFIGDIR/$HOST/$DEVICE.part
         ```
       * For each partition get BLOCKDEV, DISKSIZE, TARGET
         * Data needed for loopback design
@@ -70,6 +70,7 @@
       * Main Config - $CONFIGDIR/hostname.config
         * Line Format: LPART:BLOCKDEV:TARGET:UUID
           Example `loop0p1:/dev/mmcblk0p1:/boot:0EDC-9EC5`
+      * Partition file - $CONFIGDIR/$HOST/$DEVICE.part
       * Create exclude file lists for each partition
     * Backup Directory - $BCKUPDIR/$HOST.zip
 
@@ -102,7 +103,7 @@
 ## Restore (Entire Image)
 * Create Loopback device 
    ```bash
-   dd if=/dev/zero of=~/$HOST.img bs=1024 count=0 seek=$[4000*1000]
+   dd if=/dev/zero of=./test.img bs=1024 count=0 seek=$[$BLOCKSIZE/1000]
    losetup /dev/loop0 ~/$HOST.img
    ```
 * rdiff restore to image
