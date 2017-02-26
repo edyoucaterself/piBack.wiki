@@ -47,12 +47,14 @@
     * Create Config Files(new):
       * Connect to host
       * Get BLOCKDEV
+
         ```bash
         DEVICE=df / | sed 1d | awk '{print $1}'| sed -E 's/p[0-9]*+$//'
         ```
       * Look for partitions
+
         ```bash
-        sfdisk -d $DEVICE
+        sfdisk -d $DEVICE > $HOST.$DEVICE.part
         ```
       * For each partition get BLOCKDEV, DISKSIZE, TARGET
         * Data needed for loopback design
