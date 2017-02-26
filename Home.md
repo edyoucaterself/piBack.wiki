@@ -46,18 +46,20 @@
   * Process:
     * Create Config Files(new):
       * Connect to host
-      * Get BLOCKDEV
+      * Get BLOCKDEV Info
 
         ```bash
         DEVICE=ssh $HOST -q "df /boot" | sed 1d | awk '{print $1}'| sed -E 's/p[0-9]*+$//'
+        read SIZEKB BLOCKSIZE <<<$(ssh -q $HOST "sudo blockdev --getsize64 --getbsz $DEVICE")
         ```
       * Look for partitions
 
         ```bash
         ssh $HOST -q "sudo sfdisk -d $DEVICE" > $CONFIGDIR/$HOST/$DEVICE.part
         ```
-      * For each partition get BLOCKDEV, DISKSIZE, TARGET
-        * Data needed for loopback design
+        
+      * For each partition get PARTNAME, TARGET
+        * Data needed for backup/restore
       * Create exclude file lists for each partition
         * Look for nfs mounts on client
         * root partition should exclude boot by default
@@ -89,10 +91,10 @@
     * Backup for each partition
 
       ```bash
-      awk -F':' '{print $1" "$2" "$3" "$4}' $CONFIGDIR/$HOST.config | while read PARTNAME BLOCKDEV TARGET UUID
+      awk -F':' '{print $1" "$2" "$3}' $CONFIGDIR/$HOST.config | while read BLOCKDEV PNUM TARGET 
       do
-         DEST = $BCKUPDIR/$HOST/$BLOCKDEV
-         rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$NUM.exclude   root@$HOST::$TARGET $DEST
+         DEST = $BCKUPDIR/$HOST/$BLOCKDEV/$PNUM
+         rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$BLOCKDEV.$PNUM.exclude   root@$HOST::$TARGET $DEST
       ```
    * Other Options to consider:
      * --restrict-read-only
@@ -104,7 +106,8 @@
 * Create Loopback device 
    ```bash
    dd if=/dev/zero of=./test.img bs=1024 count=0 seek=$[$BLOCKSIZE/1000]
-   losetup /dev/loop0 ~/$HOST.img
+   losetup $LOOPDEV ~/$HOST.img
+   sfdisk $LOOPDEV < $CONFIGDIR/$HOST/$DEVICE.part
    ```
 * rdiff restore to image
 * Unmounts and removes loop back device
