@@ -46,8 +46,15 @@
   * Process:
     * Create Config Files(new):
       * Connect to host
+      * Get BLOCKDEV
+        ```bash
+        DEVICE=df / | sed 1d | awk '{print $1}'| sed -E 's/p[0-9]*+$//'
+        ```
       * Look for partitions
-      * For each partition get partition name, size, Mount Point
+        ```bash
+        sfdisk -d $DEVICE
+        ```
+      * For each partition get BLOCKDEV, DISKSIZE, TARGET
         * Data needed for loopback design
       * Create exclude file lists for each partition
         * Look for nfs mounts on client
