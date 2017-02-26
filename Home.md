@@ -84,16 +84,19 @@
          DEST = $BCKUPDIR/$HOST/$BLOCKDEV
          rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$NUM.exclude   root@$HOST::$TARGET $DEST
       ```
-      * Other Options to consider:
-        * --restrict-read-only
-    * Compress $BCKUPDIR/$HOST directory
-  * Inputs:$HOST, $DEST
-  * Outputs: Exit Status
+   * Other Options to consider:
+     * --restrict-read-only
+* Compress $BCKUPDIR/$HOST directory
+* Inputs:$HOST, $DEST
+* Outputs: Exit Status
 
 ## Restore (Entire Image)
-* Mount image
-* Remove rdiff data folder
-* Write to card
+* Create Loopback device 
+   ```bash
+   dd if=/dev/zero of=~/$HOST.img bs=1024 count=0 seek=$[4000*1000]
+   losetup /dev/loop0 ~/$HOST.img
+   ```
+* rdiff restore to image
 * Unmounts and removes loop back device
   * [rmloop.sh](https://github.com/edyoucaterself/piBack/blob/master/piBack/rmloop.sh) 
     * Usage: `sudo /data/piBack/app/rmloop.sh -d loopback_device`
@@ -101,6 +104,7 @@
 ## Restore (File Level) 
 * Decompress Directory
 * Copy over files
+* Compress directory
 
 ## Retention Policies
 
