@@ -33,7 +33,7 @@
 * Copy SSH Key to client
 
 ### Server Side
-* Add Image
+* Add Image (to be removed)
   * Inputs: Device, Hostname
   * Outputs: Image File
   * Usage: 
@@ -62,7 +62,7 @@
         * Line Format: LPART:BLOCKDEV:TARGET:UUID
           Example `loop0p1:/dev/mmcblk0p1:/boot:0EDC-9EC5`
       * Create exclude file lists for each partition
-    * Image file
+    * Backup Directory - $BCKUPDIR/$HOST.zip
 
   * Usage: 
     ```bash
@@ -79,27 +79,29 @@
     * Outputs loopback device
     * Need to handle image file not found
 
-* Copies Files from pi to base image
-  * Backup for each partition
-    ```bash
-    awk -F':' '{print $1" "$2" "$3" "$4}' $CONFIGDIR/$HOST.config | while read LPART BLOCKDEV TARGET UUID
-    do
-       DEST = $MNTDIR/$IMAGE-$LPART
-       rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$NUM.exclude root@$HOST::$TARGET $DEST
-    ```
-
-  * Other Options to consider:
-    * --restrict-read-only
+* Copies Files from pi to backup directory
+  * Process:
+    * Uncompress $BCKUPDIR/$HOST directory
+    * Backup for each partition
+      ```bash
+      awk -F':' '{print $1" "$2" "$3" "$4}' $CONFIGDIR/$HOST.config | while read PARTNAME BLOCKDEV TARGET UUID
+      do
+         DEST = $BCKUPDIR/$HOST/$BLOCKDEV
+         rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$NUM.exclude   root@$HOST::$TARGET $DEST
+      ```
+      * Other Options to consider:
+        * --restrict-read-only
+    * Compress $BCKUPDIR/$HOST directory
   * Inputs:$HOST, $DEST
   * Outputs: Exit Status
-* Unmounts and removes loop back device
-  * [rmloop.sh](https://github.com/edyoucaterself/piBack/blob/master/piBack/rmloop.sh) 
-    * Usage: `sudo /data/piBack/app/rmloop.sh -d loopback_device`
 
 ## Restore (Entire Image)
 * Mount image
 * Remove rdiff data folder
 * Write to card
+* Unmounts and removes loop back device
+  * [rmloop.sh](https://github.com/edyoucaterself/piBack/blob/master/piBack/rmloop.sh) 
+    * Usage: `sudo /data/piBack/app/rmloop.sh -d loopback_device`
 
 ## Restore (File Level) 
 * Mount Image
