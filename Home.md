@@ -70,8 +70,10 @@
   * Outputs: 
     * Config Files:
       * Main Config - $CONFIGDIR/hostname.config
-        * Line Format: LPART:BLOCKDEV:TARGET:UUID
-          Example `loop0p1:/dev/mmcblk0p1:/boot:0EDC-9EC5`
+        * Device Line Format: TYPE:BLOCKDEV:SIZEKB:BLOCKSIZE
+          Example `DISK:mmcblk0:75490080:4096`
+        * Partition Line Format: TYPE:PART:PARTNUM:TARGET
+          Example `PART:mmcblk0p1:p1:/boot`
       * Partition file - $CONFIGDIR/$HOST/$DEVICE.part
       * Create exclude file lists for each partition
     * Backup Directory - $BCKUPDIR/$HOST.zip
