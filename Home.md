@@ -51,11 +51,17 @@
         ```bash
         DEVICE=ssh $HOST -q "df /boot" | sed 1d | awk '{print $1}'| sed -E 's/p[0-9]*+$//'
         read SIZEKB BLOCKSIZE <<<$(ssh -q $HOST "sudo blockdev --getsize64 --getbsz $DEVICE")
+        echo "DISK:$DEVICE:$SIZEKB:$BLOCKSIZE" >> $CFGFILE
         ```
       * Look for partitions
 
         ```bash
         ssh $HOST -q "sudo sfdisk -d $DEVICE" > $CONFIGDIR/$HOST/$DEVICE.part
+        for PART in `sed 1,3d $CONFIGDIR/$HOST/$DEVICE.part | awk '{print $1}'`
+            do
+            TARGET=ssh -q $HOST "sudo mount | grep $PART | awk '{print $3}'"
+            
+        done
         ```
         
       * For each partition get PARTNAME, TARGET
@@ -72,7 +78,7 @@
       * Main Config - $CONFIGDIR/hostname.config
         * Device Line Format: TYPE:BLOCKDEV:SIZEKB:BLOCKSIZE
           Example `DISK:mmcblk0:75490080:4096`
-        * Partition Line Format: TYPE:PART:PARTNUM:TARGET
+        * Partition Line Format: TYPE:PARTNAME:PARTNUM:TARGET
           Example `PART:mmcblk0p1:p1:/boot`
       * Partition file - $CONFIGDIR/$HOST/$DEVICE.part
       * Create exclude file lists for each partition
