@@ -61,8 +61,8 @@
             do
             TARGET=ssh -q $HOST "sudo mount | grep $PART | awk '{print $3}'"
             [[ $PART =~ \/dev\/(.*)(p.*) ]]
-            DEVICE=echo "${BASH_REMATCH[1]}
-            PARTNUM=echo "${BASH_REMATCH[2]}
+            DEVICE=${BASH_REMATCH[1]}
+            PARTNUM=${BASH_REMATCH[2]}
         done
         ```
         
