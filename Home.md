@@ -79,8 +79,10 @@
     * Config Files:
       * Main Config - $CONFIGDIR/hostname.config
         * Device Line Format: TYPE:BLOCKDEV:SIZEKB:BLOCKSIZE
+
           Example `DISK:mmcblk0:75490080:4096`
         * Partition Line Format: TYPE:PARTNAME:PARTNUM:TARGET
+
           Example `PART:mmcblk0p1:p1:/boot`
       * Partition file - $CONFIGDIR/$HOST/$DEVICE.part
       * Create exclude file lists for each partition
