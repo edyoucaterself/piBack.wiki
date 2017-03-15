@@ -33,16 +33,14 @@
 * Copy SSH Key to client
 
 ### Server Side
-* Add Image (to be removed)
-  * Inputs: Device, Hostname
-  * Outputs: Image File
-  * Usage: 
-    ```bash
-    /data/piBack/piBack/add_img.sh -d /dev/sdx -s <hostname>
-    ```
 
 * Configure Client
+  * Script Name: add_client.sh
   * Inputs: Server Name
+  * Usage: 
+    ```bash
+    add_client -s <hostname>
+    ```
   * Process:
     * Create Config Files(new):
       * Connect to host
@@ -85,10 +83,7 @@
       * Create exclude file lists for each partition
     * Backup Directory - $BCKUPDIR/$HOST.zip
 
-  * Usage: 
-    ```bash
-    /data/piBack/piBack/add_client.sh -s <hostname>
-    ```
+
 
 
 ## Backup
