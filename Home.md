@@ -34,57 +34,52 @@
 
 ### Server Side
 
-* Configure Client
-  * Script Name: add_client.sh
-  * Inputs: Server Name
-  * Usage: 
-    ```bash
-    add_client -s <hostname>
-    ```
-  * Process:
-    * Create Config Files(new):
-      * Connect to host
-      * Get BLOCKDEV Info
+* Script Name: add_client.sh
+* Inputs: Server Name
+* Usage: 
+  ```bash
+  add_client -s <hostname>
+  ```
+* Process:
+  * Create Config Files(new):
+    * Connect to host
+    * Get BLOCKDEV Info
+      ```bash
+      DEVICE=ssh $HOST -q "df /boot" | sed 1d | awk '{print $1}'| sed -E 's/p[0-9]*+$//'
+      read SIZEKB BLOCKSIZE <<<$(ssh -q $HOST "sudo blockdev --getsize64 --getbsz $DEVICE")
+      echo "DISK:$DEVICE:$SIZEKB:$BLOCKSIZE" >> $CFGFILE
+      ```
+    * Look for partitions
 
-        ```bash
-        DEVICE=ssh $HOST -q "df /boot" | sed 1d | awk '{print $1}'| sed -E 's/p[0-9]*+$//'
-        read SIZEKB BLOCKSIZE <<<$(ssh -q $HOST "sudo blockdev --getsize64 --getbsz $DEVICE")
-        echo "DISK:$DEVICE:$SIZEKB:$BLOCKSIZE" >> $CFGFILE
-        ```
-      * Look for partitions
-
-        ```bash
-        ssh $HOST -q "sudo sfdisk -d $DEVICE" > $CONFIGDIR/$HOST/$DEVICE.part
-        for PART in `sed 1,3d $CONFIGDIR/$HOST/$DEVICE.part | awk '{print $1}'`
-            do
-            TARGET=ssh -q $HOST "sudo mount | grep $PART | awk '{print $3}'"
-            [[ $PART =~ \/dev\/(.*)(p.*) ]]
-            DEVICE=${BASH_REMATCH[1]}
-            PARTNUM=${BASH_REMATCH[2]}
-        done
-        ```
+      ```bash
+      ssh $HOST -q "sudo sfdisk -d $DEVICE" > $CONFIGDIR/$HOST/$DEVICE.part
+      for PART in `sed 1,3d $CONFIGDIR/$HOST/$DEVICE.part | awk '{print $1}'`
+          do
+          TARGET=ssh -q $HOST "sudo mount | grep $PART | awk '{print $3}'"
+          [[ $PART =~ \/dev\/(.*)(p.*) ]]
+          DEVICE=${BASH_REMATCH[1]}
+          PARTNUM=${BASH_REMATCH[2]}
+      done
+      ```
         
-      * For each partition get PARTNAME, TARGET
-        * Data needed for backup/restore
-      * Create exclude file lists for each partition
-        * each partition should exclude all dummy file systems and nfs mounted under TARGET
-    * run initial backup to populate 
+    * For each partition get PARTNAME, TARGET
+      * Data needed for backup/restore
+    * Create exclude file lists for each partition
+      * each partition should exclude all dummy file systems and nfs mounted under TARGET
+  * run initial backup to populate 
 
-  * Outputs: 
-    * Config Files:
-      * Main Config - $CONFIGDIR/hostname.config
-        * Device Line Format: TYPE:BLOCKDEV:SIZEKB:BLOCKSIZE
+* Outputs: 
+  * Config Files:
+    * Main Config - $CONFIGDIR/hostname.config
+      * Device Line Format: TYPE:BLOCKDEV:SIZEKB:BLOCKSIZE
 
-          Example `DISK:mmcblk0:75490080:4096`
-        * Partition Line Format: TYPE:PARTNAME:PARTNUM:TARGET
+        Example `DISK:mmcblk0:75490080:4096`
+      * Partition Line Format: TYPE:PARTNAME:PARTNUM:TARGET
 
-          Example `PART:mmcblk0p1:p1:/boot`
-      * Partition file - $CONFIGDIR/$HOST/$DEVICE.part
-      * Create exclude file lists for each partition
-    * Backup Directory - $BCKUPDIR/$HOST.zip
-
-
-
+        Example `PART:mmcblk0p1:p1:/boot`
+    * Partition file - $CONFIGDIR/$HOST/$DEVICE.part
+    * Create exclude file lists for each partition
+ * Backup Directory - $BCKUPDIR/$HOST.zip
 
 ## Backup
 * Load host config values
