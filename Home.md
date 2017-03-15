@@ -79,7 +79,7 @@
         Example `PART:mmcblk0p1:p1:/boot`
     * Partition file - $CONFIGDIR/$HOST/$DEVICE.part
     * Create exclude file lists for each partition
- * Backup Directory - $BCKUPDIR/$HOST.zip
+  * Backup Directory - $BCKUPDIR/$HOST.zip
 
 ## Backup
 * Load host config values
