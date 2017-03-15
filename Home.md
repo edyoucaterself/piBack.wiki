@@ -69,11 +69,8 @@
       * For each partition get PARTNAME, TARGET
         * Data needed for backup/restore
       * Create exclude file lists for each partition
-        * Look for nfs mounts on client
-        * root partition should exclude boot by default
-      * Create loopback device and empty partitions 
-        * Must be big enough for FS and rdiff-backup-data
-    * run intial backup to populate 
+        * each partition should exclude all dummy file systems and nfs mounted under TARGET
+    * run initial backup to populate 
 
   * Outputs: 
     * Config Files:
