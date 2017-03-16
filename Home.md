@@ -95,10 +95,12 @@
          DEST = $BCKUPDIR/$HOST/$BLOCKDEV/$PNUM
          rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$BLOCKDEV.$PNUM.exclude   root@$HOST::$TARGET $DEST
       ```
-   * Other Options to consider:
-     * --restrict-read-only
-* Compress $BCKUPDIR/$HOST directory
-* Inputs:$HOST, $DEST
+      * Other Options to consider:
+       * --restrict-read-only
+    * Compress $BCKUPDIR/$HOST directory
+      ```bash
+      tar -jcf $HOST.bzip2 $BCKUPDIR/$HOST
+* Inputs:$HOST
 * Outputs: Exit Status
 
 ## Restore (Entire Image)
