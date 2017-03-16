@@ -35,7 +35,8 @@
 ### Server Side
 
 * Script Name: add_client.sh
-* Inputs: Server Name
+* Inputs: 
+  * -s Server Name
 * Usage: 
   ```bash
   add_client -s <hostname>
@@ -82,29 +83,32 @@
   * Backup Directory - $BCKUPDIR/$HOST.zip
 
 ## Backup
-* Load host config values
-
-* Copies Files from pi to backup directory
-  * Process:
-    * Uncompress $BCKUPDIR/$HOST directory
-    * Backup for each partition
-
-      ```bash
-      awk -F':' '{print $1" "$2" "$3}' $CONFIGDIR/$HOST.config | while read BLOCKDEV PNUM TARGET 
-      do
-         DEST = $BCKUPDIR/$HOST/$BLOCKDEV/$PNUM
-         rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$BLOCKDEV.$PNUM.exclude   root@$HOST::$TARGET $DEST
-      ```
-      * Other Options to consider:
-        * --restrict-read-only
-    * Compress $BCKUPDIR/$HOST directory and cleanup
-      ```bash
-      tar -jcf $HOST.bzip2 $BCKUPDIR/$HOST
-      rm -rf $BCKUPDIR/$HOST
-      ```
-
-* Inputs:$HOST
+* Script Name: backup.sh
+* Inputs: 
+  * -s Server Name
 * Outputs: Exit Status
+* Usage: 
+  ```bash
+  piback -s <hostname>
+  ```
+* Process:
+  * Uncompress $BCKUPDIR/$HOST directory
+  * Backup for each partition
+    ```bash
+    awk -F':' '{print $1" "$2" "$3}' $CONFIGDIR/$HOST.config | while read BLOCKDEV PNUM TARGET 
+    do
+       DEST = $BCKUPDIR/$HOST/$BLOCKDEV/$PNUM
+       rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$BLOCKDEV.$PNUM.exclude   root@$HOST::$TARGET $DEST
+    ```
+    * Other Options to consider:
+      * --restrict-read-only
+  * Compress $BCKUPDIR/$HOST directory and cleanup
+    ```bash
+    tar -jcf $HOST.bzip2 $BCKUPDIR/$HOST
+    rm -rf $BCKUPDIR/$HOST
+    ```
+
+
 
 ## Restore (Entire Image)
 * Create Loopback device 
