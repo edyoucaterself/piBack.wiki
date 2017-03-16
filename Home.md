@@ -96,10 +96,11 @@
          rdiff-backup --create-full-path --exclude-globbing-filelist $CONFIGDIR/$HOST.$BLOCKDEV.$PNUM.exclude   root@$HOST::$TARGET $DEST
       ```
       * Other Options to consider:
-       * --restrict-read-only
-    * Compress $BCKUPDIR/$HOST directory
+        * --restrict-read-only
+    * Compress $BCKUPDIR/$HOST directory and cleanup
       ```bash
       tar -jcf $HOST.bzip2 $BCKUPDIR/$HOST
+      rm -rf $BCKUPDIR/$HOST
       ```
 
 * Inputs:$HOST
