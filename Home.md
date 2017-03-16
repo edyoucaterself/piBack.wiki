@@ -100,6 +100,8 @@
     * Compress $BCKUPDIR/$HOST directory
       ```bash
       tar -jcf $HOST.bzip2 $BCKUPDIR/$HOST
+      ```
+
 * Inputs:$HOST
 * Outputs: Exit Status
 
