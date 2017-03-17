@@ -111,15 +111,26 @@
 
 
 ## Restore (Entire Image)
-* Create Loopback device 
-   ```bash
-   dd if=/dev/zero of=./test.img bs=1024 count=0 seek=$[$BLOCKSIZE/1000]
-   losetup $LOOPDEV ~/$HOST.img
-   sfdisk $LOOPDEV < $CONFIGDIR/$HOST/$DEVICE.part
-   ```
-* rdiff restore to image
-* Unmounts and removes loop back device
-  * [rmloop.sh](https://github.com/edyoucaterself/piBack/blob/master/piBack/rmloop.sh) 
+
+* Script Name: restore_img.sh
+* Inputs: 
+  * -s Server Name
+  * -a age
+* Outputs: Image File
+* Usage: 
+  ```bash
+  pirest -s <hostname>
+  ```
+* Process:
+  * Create Loopback device 
+     ```bash
+     dd if=/dev/zero of=./test.img bs=1024 count=0 seek=$[$BLOCKSIZE/1000]
+     losetup $LOOPDEV ~/$HOST.img
+     sfdisk $LOOPDEV < $CONFIGDIR/$HOST/$DEVICE.part
+     ```
+  * rdiff restore to image
+  * Unmounts and removes loop back device
+    * [rmloop.sh](https://github.com/edyoucaterself/piBack/blob/master/piBack/rmloop.sh) 
     * Usage: `sudo /data/piBack/app/rmloop.sh -d loopback_device`
 
 ## Restore (File Level) 
